@@ -1,0 +1,4 @@
+/* You can add global styles to this file, and also import other style files */
+.demo-banner { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; padding: .65rem 1rem; background: #203c35; color: #fffdf4; }
+.demo-banner a { color: inherit; }
+.demo-banner span { margin-inline-start: auto; }

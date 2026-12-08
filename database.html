@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Databases Narrative · Jose Medina</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-layout">
+      <a class="site-name" href="index.html">Jose Medina <span>CS 499 ePortfolio</span></a>
+            <nav aria-label="Portfolio">
+              <a href="index.html">Professional self-assessment</a>
+              <a href="travlr.html" aria-current="true">Travlr Getaways</a>
+              <a href="code-review.html">Code review</a>
+  <a class="nav-demo" href="demo.html">Try Travlr</a>
+            </nav>
+          </div>
+  </header>
+  <main class="shell" id="content">
+    <article class="reading">
+      <h1 id="databases">Databases</h1>
+      <p>Jose Medina · November 29, 2026</p>
+      <p><a href="travlr.html">Travlr Getaways</a> · <a
+      href="downloads/database-narrative.docx">Download narrative
+      (Word)</a></p>
+      <blockquote>
+      <p>The four-trip figures below are from the development database.
+      The three bundled samples reproduced a $999 average during final
+      verification.</p>
+      </blockquote>
+      <p>I started Travlr Getaways in CS 465 during June and July 2026, then chose to continue it for my CS 499 capstone. I wrote this narrative for the CS 499 database enhancement. It has a public
+      travel website and an Angular admin page, with Express handling
+      requests and MongoDB storing the trip information. I’ve kept using
+      the same project for my CS 499 ePortfolio because I wanted to show
+      how I could improve something I’d already worked on. When I looked
+      at the original database, I noticed that prices were saved as
+      text. Trip codes also had an index, but nothing stopped two trips
+      from having the same code. Those were problems I wanted to fix for
+      the database enhancement.</p>
+      <p>I started by copying the four existing trips into a separate
+      database so I wouldn’t risk changing the work from my earlier
+      milestones. Before converting anything, I ran a preview that
+      checked the prices and looked for duplicate codes. Once that
+      checked out, I ran the migration, made a backup, and changed the
+      stored prices from strings to numbers. I updated the Mongoose
+      schema to check prices and required fields, and I created a unique
+      index for trip codes. I also added indexes for price and start
+      date. Since Angular was still expecting prices as text, I updated
+      its trip model and the add and edit forms to send numbers instead.
+      The Angular build passed, and the website still loaded
+      afterward.</p>
+      <p>I also added MongoDB reports instead of only changing how the
+      records were stored. The reports show the total number of trips,
+      average price, and how trips are grouped by resort and price
+      range. With the four trips in my database, the average came out to
+      $974. One report didn’t work correctly on the first try. Three
+      trips showed up under a null price category because MongoDB was
+      reading labels that started with a dollar sign as field
+      references. After I used the $literal operator, the price ranges
+      displayed correctly. I then ran the database integrity tests. All
+      eight passed, including the checks for duplicate codes, invalid
+      prices, blank names, and the new indexes.</p>
+      <p>This was the database work I planned back in Module One, so I
+      didn’t need to change the direction of my enhancement. It helped
+      me practice the course outcomes about using the right tools to
+      solve problems and protecting the information an application
+      stores. The biggest lesson for me was that changing a schema
+      doesn’t automatically fix the records already in MongoDB. I had to
+      check the existing data, back it up, and make sure the conversion
+      actually worked. I also understand better why some rules belong in
+      the database itself instead of depending only on the website to
+      catch a problem. The three enhancements are now built, and my next
+      step is to finish putting them together in my ePortfolio.</p>
+    <h2 id="final-portfolio-reflection">Final portfolio reflection</h2>
+<p>I have development results and test evidence for Milestone Four. I have yet to verify instructor feedback for this enhancement. During development, I used the unexpected price report results to find the problem, fixed the labels with MongoDB’s <code>$literal</code> operator, and reran the report. I added and verified the indexes. The planned comparison of query plans before and after indexing remains open.</p>
+<p>This work gives me strong evidence for Outcome 4 (computing practices) through the migration preview, backup, schema rules, and automated tests. It contributes to Outcome 5 (security and data protection) by preserving the original records and enforcing valid prices and unique trip codes. The reports and narrative also contribute to Outcome 2 (communication). Without the query-plan comparison, the database work provides limited evidence for Outcome 3. I address collaboration elsewhere in the portfolio.</p>
+    </article>
+  </main>
+  <footer class="shell site-footer">Jose Medina · Computer Science Capstone</footer>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Travlr Getaways · Jose Medina</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-layout">
+      <a class="site-name" href="index.html">Jose Medina <span>CS 499 ePortfolio</span></a>
+            <nav aria-label="Portfolio">
+              <a href="index.html">Professional self-assessment</a>
+              <a href="travlr.html" aria-current="page">Travlr Getaways</a>
+              <a href="code-review.html">Code review</a>
+  <a class="nav-demo" href="demo.html">Try Travlr</a>
+            </nav>
+          </div>
+  </header>
+  <main class="shell" id="content">
+    <article class="reading">
+      <h1 id="travlr-getaways">Travlr Getaways</h1>
+      <p><a class="action primary" href="demo.html">Try the website</a></p>
+      <p>I started Travlr Getaways in CS 465 during June and July 2026, then chose to continue it for my CS 499 capstone. It includes a public
+      Express travel website, an Angular administration app, and a
+      MongoDB database. I chose it for my capstone because it gave me a
+      way to show how an existing full-stack application could improve
+      across three areas.</p>
+      <p><a href="index.html">Professional self-assessment</a> · <a
+      href="code-review.html">Code review</a></p>
+      <p><a href="downloads/Travlr-Original.zip">Pre-enhancement baseline ZIP</a>
+      · <a href="downloads/Travlr-Enhanced.zip">Enhanced source
+      ZIP</a></p>
+      <p>The baseline download comes from the Original folder of my CS 499 source submission and shows the starting point for the enhancements.</p>
+      <h2 id="software-design-and-engineering">Software Design and
+      Engineering</h2>
+      <p><a href="software-engineering.html">Read the milestone
+      narrative</a></p>
+      <p>The original API required users to sign in before modifying
+      trips. I added role-based authorization so write operations
+      require an administrator, while anonymous visitors can still
+      browse trips. I also moved database operations into a trip service
+      and added request validation. In my development run, 15 API and
+      role-based access checks passed. This enhancement taught me to
+      keep permission checks at the server and to separate request
+      handling from database operations.</p>
+      <h2 id="algorithms-and-data-structures">Algorithms and Data
+      Structures</h2>
+      <p><a href="algorithms.html">Read the milestone narrative</a></p>
+      <p>I added name and resort search, price filters, and sorting in
+      the Angular trip list. I compared filtering before sorting with
+      sorting the entire list first. With n total trips and k matches,
+      filtering first takes O(n + k log k) because only matching trips
+      need to be sorted. My local benchmark at 20,000 generated trips
+      averaged 3.107 ms for filter-first and 25.812 ms for sort-first.
+      Both approaches produced equivalent results in the comparison. I
+      selected filter-first for the interface.</p>
+      <h2 id="databases">Databases</h2>
+      <p><a href="database.html">Read the milestone narrative</a></p>
+      <p>I changed trip prices from strings to numbers, added
+      validation, and created indexes for trip code, price, and start
+      date. The trip code index is unique. I previewed the migration and
+      backed up the development data before applying it. The reports
+      summarize prices and group trips by resort and price range. I
+      fixed a grouping issue by using MongoDB’s <code>$literal</code>
+      operator for labels beginning with a dollar sign.</p>
+      <p>The four records in my development database averaged $974. The
+      three sample records included with the source average $999 after
+      migration. My development run recorded eight passing database test
+      results, including checks for duplicate codes, invalid prices, and
+      the indexes. I learned that updating a schema does not transform
+      existing data and that database rules help protect data regardless
+      of which client submits it.</p>
+      <h2 id="final-verification">Final verification</h2>
+      <p>The Angular production build passed in a clean extraction with an isolated MongoDB instance.
+      The automated suites passed 7 algorithm, 7 API, 8 database, and 8
+      role-based access checks. The role-based test fixture was updated
+      to expect the uppercase codes stored by the database. The bundled
+      three-trip sample reproduced the $999 average after migration.</p>
+      <p>The code review was recorded before implementation. The final
+      trip controls support name and resort search, price filtering, and
+      sorting by name or price. The database enhancement adds integrity
+      rules, indexes, and aggregate reports. Date search, server-side
+      trip filtering, index query-plan comparisons, password-hashing
+      changes, and shutdown changes remain outside the completed
+      enhancements.</p>
+    </article>
+  </main>
+  <footer class="shell site-footer">Jose Medina · Computer Science Capstone</footer>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jose Medina | Computer Science ePortfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="home">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-layout">
+      <a class="site-name" href="index.html">Jose Medina <span>CS 499 ePortfolio</span></a>
+      <nav aria-label="Portfolio">
+        <a href="index.html" aria-current="page">Professional self-assessment</a>
+        <a href="travlr.html">Travlr Getaways</a>
+        <a href="code-review.html">Code review</a>
+        <a class="nav-demo" href="demo.html">Try Travlr</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell" id="content">
+    <div class="portfolio-frame">
+      <div class="portfolio-grid">
+        <section class="tile intro-tile" aria-labelledby="professional-self-assessment">
+          <p class="tile-label">Jose Medina <span>·</span> Software Engineering</p>
+          <h1 id="professional-self-assessment">Professional<br>Self-Assessment</h1>
+          <p>I entered the Computer Science program wanting to become a
+      stronger software developer. Working through my coursework and
+      revisiting Travlr Getaways for my capstone helped me see how much
+      of software engineering happens after the first working version. I
+      had to decide which problems mattered, explain my choices, and
+      test whether those changes improved the application. I want to
+      carry that approach into software engineering and build on it by
+      studying AWS and Microsoft Azure.</p>
+          <a class="text-action" href="#reflection">Continue reading <span aria-hidden="true">↓</span></a>
+        </section>
+
+        <a class="tile media-tile travel-tile" href="demo/index.html">
+          <img src="assets/travlr-coast.png" width="1360" height="760" alt="">
+          <div class="media-label"><strong>Travlr Getaways</strong><span>Public travel site</span></div>
+        </a>
+
+        <a class="tile demo-tile" href="demo.html">
+          <span class="tile-label">Interactive demo</span>
+          <h2>Try Travlr</h2>
+          <p>Browse trips or try managing a sample listing in the Angular admin interface.</p>
+          <span class="tile-arrow" aria-hidden="true"></span>
+        </a>
+
+        <section class="tile stack-tile" aria-labelledby="stack">
+          <h2 id="stack">Project stack</h2>
+          <ul class="stack-list">
+            <li>Angular</li><li>TypeScript</li><li>Express</li><li>MongoDB</li>
+          </ul>
+        </section>
+
+        <a class="tile result-tile" href="algorithms.html">
+          <span class="tile-label">Algorithm benchmark</span>
+          <strong class="metric">3.1 <small>ms</small></strong>
+          <span class="result-copy">Filter-first average on 20,000 generated trips.</span>
+        </a>
+
+        <a class="tile media-tile admin-tile" href="demo/admin/">
+          <img src="assets/travlr-admin.png" width="1440" height="900" alt="" loading="lazy">
+          <div class="media-label"><strong>Angular admin</strong><span>Search, sort, and manage sample trips</span></div>
+        </a>
+
+        <a class="tile resource-tile review-tile" href="code-review.html">
+          <div>
+            <h2>Code review</h2>
+            <p>Watch the walkthrough and see the evidence for all five outcomes.</p>
+          </div>
+          <span class="tile-arrow" aria-hidden="true"></span>
+        </a>
+
+        <a class="tile resource-tile source-tile" href="travlr.html">
+          <div>
+            <h2>Artifacts and narratives</h2>
+            <p>Compare the baseline and enhanced source and read the three reflections.</p>
+          </div>
+          <span class="tile-arrow" aria-hidden="true"></span>
+        </a>
+      </div>
+    </div>
+
+    <article class="reading assessment-text" id="reflection" aria-labelledby="reflection-title">
+      <h2 id="reflection-title">Coursework and capstone reflection</h2>
+      <p>Early in my MySQL course, I asked a friend who works in
+      software engineering for help with data from an Excel worksheet.
+      He walked me through how to load the data into MySQL, organize it,
+      and view the imported data. To help me remember the SQL, he showed
+      me how to use examples with blanks I could fill in. That helped me
+      see which parts of a statement stayed the same and which parts I
+      needed to change for my data. After working through the examples
+      together, I had a pattern I could use the next time I needed to
+      load or look up data.</p>
+      <p>In my capstone code review, I walked through a travel website
+      and its Angular administration page, explaining how Express
+      handled requests and where the application needed improvement. I
+      explained the permissions issue in terms of what someone could do
+      in the application. A valid login showed who was signed in, but
+      the original API did not check whether that person should be
+      allowed to add, edit, or delete trips. That gave me a concrete way
+      to explain to a peer or manager why I proposed administrator
+      permissions. My written narratives document the decisions in more
+      detail, including what I tested and what I learned when an
+      approach needed to change.</p>
+      <p>I compared two ways to filter and sort trips. Both returned the
+      intended results in my development tests, but filtering first
+      reduced the number of trips I needed to sort. In my local
+      benchmark with 20,000 generated trips, filter-first averaged about
+      3.1 milliseconds and sort-first averaged about 25.8 milliseconds.
+      The comparison helped me connect a complexity analysis to evidence
+      from a specific workload.</p>
+      <p>I also learned how changes in one part of an application affect
+      the others. Moving trip prices from text to numbers required an
+      update to the stored records, the Mongoose schema, and the Angular
+      forms. I previewed the migration and created a backup before
+      updating four development records. With numeric prices, MongoDB
+      could calculate an average directly, and the schema and indexes
+      could enforce rules such as unique trip codes.</p>
+      <p>For security, I separated signing in from having permission to
+      modify trips. The Express API checks the current user role before
+      processing a write, and public registration creates a standard
+      account. My development tests included checks that a standard
+      account was denied write access and that an administrator could
+      manage trips. That work taught me to enforce access rules where
+      requests are handled and verify them through the API.</p>
+      <p>Travlr Getaways brings these skills together in one full-stack
+      application. I started Travlr Getaways in CS 465 and continued it for my CS 499 capstone. This portfolio traces how I improved its authorization, trip search, and database integrity during CS 499. The code review explains the starting
+      point, and the narratives describe the decisions and evidence
+      behind the enhancements.</p>
+      <p class="reflection-download"><a class="action" href="downloads/professional-self-assessment.docx">Download the self-assessment (Word)</a></p>
+    </article>
+  </main>
+  <footer class="shell site-footer">Jose Medina · Computer Science Capstone</footer>
+</body>
+</html>

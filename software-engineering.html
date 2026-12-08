@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Software Design and Engineering Narrative · Jose Medina</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-layout">
+      <a class="site-name" href="index.html">Jose Medina <span>CS 499 ePortfolio</span></a>
+            <nav aria-label="Portfolio">
+              <a href="index.html">Professional self-assessment</a>
+              <a href="travlr.html" aria-current="true">Travlr Getaways</a>
+              <a href="code-review.html">Code review</a>
+  <a class="nav-demo" href="demo.html">Try Travlr</a>
+            </nav>
+          </div>
+  </header>
+  <main class="shell" id="content">
+    <article class="reading">
+      <h1 id="software-design-and-engineering">Software Design and
+      Engineering</h1>
+      <p>Jose Medina · November 16, 2026</p>
+      <p><a href="travlr.html">Travlr Getaways</a> · <a
+      href="downloads/software-engineering-narrative.docx">Download
+      narrative (Word)</a></p>
+      <blockquote>
+      <p>This narrative describes the first enhancement and its
+      development verification. The final archive also includes the
+      later algorithms and database changes.</p>
+      </blockquote>
+      <p>I started Travlr Getaways in CS 465 during June and July 2026, then chose to continue it for my CS 499 capstone. I wrote this narrative for the CS 499 software design and engineering enhancement. It has a public
+      travel website and an Angular admin page. The API is built with
+      Node.js and Express, and trip information is stored in MongoDB. I
+      chose it for my ePortfolio because it shows both the website and
+      the code behind it. I had already gotten the original version
+      working in CS 465, so this was a chance to see what I would do
+      differently now that I’ve learned more.</p>
+      <p>When I did the code review, I found a problem with how trips
+      were protected. The original API checked for a valid login token,
+      but that was where it stopped. It didn’t check if the person was
+      an administrator. So anyone with a valid account could add,
+      change, or delete trips. I added user and admin roles, set
+      registration to create regular users, and made the server check
+      the role in MongoDB before allowing changes. I also separated the
+      trip queries from the controller by creating a service file. The
+      controller now handles the request and response while the service
+      talks to MongoDB. I added basic checks for missing trip
+      information and more useful error messages. I wanted to improve
+      the code without changing how the travel website itself works.</p>
+      <p>This matches the software engineering work I said I would do in
+      Module One. I wanted to make the project easier to work on and fix
+      the permission issue I had found. The testing helped me see
+      whether the changes actually worked. I logged in as a regular user
+      and got a 403 error when I tried to create a trip. After assigning
+      the test account an admin role, I was able to create, update, and
+      delete a temporary trip. I ran the two automated test files too,
+      and the test runner showed 15 passing checks with no failures. The
+      Angular admin page still loaded the four existing trips, which was
+      important because I didn’t want these changes to break something
+      that already worked. This milestone mainly shows my progress with
+      software design, security, and testing. I still have the
+      algorithms and database work to complete later.</p>
+      <p>I struggled with the setup more than I expected. The site and
+      MongoDB were connecting, but registration kept returning an error.
+      It turned out the JWT secret was missing. I had to fix that before
+      login would work. PowerShell also blocked the usual npm command,
+      and later I tried starting the server while port 3000 was still
+      being used. Even the test file name gave me trouble because I ran
+      a command with the wrong filename. I spent time troubleshooting
+      things that didn’t look like programming at first, but they were
+      part of getting the application working. The biggest thing I
+      learned was not to assume something is fixed just because I can
+      open the website. Running the permission tests gave me a much
+      better way to check my changes. Once I get feedback from my
+      instructor, I can clean up anything that still needs work before
+      posting the finished artifact in my ePortfolio.</p>
+    <h2 id="final-portfolio-reflection">Final portfolio reflection</h2>
+<p>My instructor highlighted the request validation, error handling, HTTP responses, and separation of the trip service in the Milestone Two feedback. That feedback helped me identify which choices to explain in this portfolio. Those changes were already in the graded submission.</p>
+<p>This enhancement provides my strongest evidence for Outcome 5 (security) through the server-side administrator checks and for Outcome 4 (computing practices) through the service layer, validation, and automated tests. Explaining those choices in the review and narrative also contributes to Outcome 2 (communication). I use other parts of the portfolio to address algorithmic trade-offs and collaboration.</p>
+    </article>
+  </main>
+  <footer class="shell site-footer">Jose Medina · Computer Science Capstone</footer>
+</body>
+</html>

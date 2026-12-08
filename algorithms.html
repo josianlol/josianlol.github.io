@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Algorithms and Data Structures Narrative · Jose Medina</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-layout">
+      <a class="site-name" href="index.html">Jose Medina <span>CS 499 ePortfolio</span></a>
+            <nav aria-label="Portfolio">
+              <a href="index.html">Professional self-assessment</a>
+              <a href="travlr.html" aria-current="true">Travlr Getaways</a>
+              <a href="code-review.html">Code review</a>
+  <a class="nav-demo" href="demo.html">Try Travlr</a>
+            </nav>
+          </div>
+  </header>
+  <main class="shell" id="content">
+    <article class="reading">
+      <h1 id="algorithms-and-data-structures">Algorithms and Data
+      Structures</h1>
+      <p>Jose Medina · November 22, 2026</p>
+      <p><a href="travlr.html">Travlr Getaways</a> · <a
+      href="downloads/algorithms-narrative.docx">Download narrative
+      (Word)</a></p>
+      <blockquote>
+      <p>At this milestone, MongoDB still stored prices as text. The
+      later database enhancement migrated them to numbers. The benchmark
+      timings below are from the original development runs.</p>
+      </blockquote>
+      <p>I started Travlr Getaways in CS 465 during June and July 2026, then chose to continue it for my CS 499 capstone. I wrote this narrative for the CS 499 algorithms and data structures enhancement. The public website displays travel packages, and the
+      Angular admin page gets trip information through an Express API
+      connected to MongoDB. I chose to keep using this project for my
+      ePortfolio because I wanted to show that I could improve something
+      I had already built. In the original version, the admin page
+      displayed every trip, but it didn’t give anyone a way to search
+      for a specific place or narrow the results by price. I thought
+      that was a good problem to work on for the algorithms portion of
+      the course.</p>
+      <p>I created a TypeScript file for the trip algorithms and
+      connected it to the Angular trip listing. The page now lets
+      someone search by trip name or resort, set a minimum or maximum
+      price, and sort the results by name or price. Since trip prices
+      are stored as text in the current database, the algorithm converts
+      them to numbers before comparing them. I also kept the original
+      list of trips separate from the filtered results so sorting
+      doesn’t rearrange the source array. For the comparison, I wrote
+      one approach that filters first and sorts only the matching trips,
+      and another that sorts the entire list before filtering it.</p>
+      <p>In Module One, I planned to improve the trip search and compare
+      the performance of different approaches, and I was able to stick
+      to that plan. This work helped me practice the course outcome
+      about designing and evaluating solutions using algorithmic
+      principles and understanding the tradeoffs in a design choice. All
+      seven automated tests passed, including the checks for searching,
+      price filtering, sorting, and keeping the original array
+      unchanged. I also tested both approaches with generated sets of
+      1,000, 5,000, and 20,000 trips. In the 20,000-trip test, filtering
+      first averaged 3.107 milliseconds, while sorting first averaged
+      25.812 milliseconds. Those times are from five runs on my
+      computer, so I wouldn’t expect the exact same numbers everywhere.
+      With this milestone done, I still need to complete the database
+      enhancement later in the capstone.</p>
+      <p>Getting the page to work was not just a matter of adding search
+      boxes. I had to connect the algorithm file to the Angular
+      component and make sure the trip cards actually changed when I
+      used the controls. At one point, Angular opened, but it showed an
+      error retrieving trips because the Express backend wasn’t running.
+      After I started the backend, I checked searching, price limits,
+      and sorting in the browser before running the automated tests.
+      What stood out to me was how much extra work the sort-first
+      approach does when only a small number of trips match. I learned
+      that checking the output and measuring the results tells me more
+      than assuming an approach is better just because the code looks
+      shorter.</p>
+    <h2 id="final-portfolio-reflection">Final portfolio reflection</h2>
+<p>My instructor highlighted the separate algorithms module and the comparison of filter-first and sort-first in the Milestone Three feedback. I had already completed both before receiving those comments. The feedback helped me decide to highlight the comparison in this portfolio. My original plan also considered filtering and sorting by travel date. The final interface supports name and resort search, price filters, and sorting by name or price, with filtering performed in Angular.</p>
+<p>Comparing two approaches and checking that they returned the same results gives me strong evidence for Outcome 3 (algorithmic design and trade-offs). The TypeScript module and seven automated tests also support Outcome 4 (computing practices). The narrative contributes to Outcome 2 by explaining what the benchmark tells me and where its results are limited. Security and collaboration are addressed elsewhere in the portfolio.</p>
+    </article>
+  </main>
+  <footer class="shell site-footer">Jose Medina · Computer Science Capstone</footer>
+</body>
+</html>
