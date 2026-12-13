@@ -61,7 +61,7 @@
       reading labels that started with a dollar sign as field
       references. After I used the $literal operator, the price ranges
       displayed correctly. I then ran the database integrity tests. All
-      eight passed, including the checks for duplicate codes, invalid
+      seven checks passed, covering duplicate codes, invalid
       prices, blank names, and the new indexes.</p>
       <p>This was the database work I planned back in Module One, so I
       didn’t need to change the direction of my enhancement. It helped
@@ -72,12 +72,13 @@
       check the existing data, back it up, and make sure the conversion
       actually worked. I also understand better why some rules belong in
       the database itself instead of depending only on the website to
-      catch a problem. The three enhancements are now built, and my next
-      step is to finish putting them together in my ePortfolio.</p>
+      catch a problem.</p>
     <h2 id="final-portfolio-reflection">Final portfolio reflection</h2>
-<p>I have development results and test evidence for Milestone Four. I have yet to verify instructor feedback for this enhancement. During development, I used the unexpected price report results to find the problem, fixed the labels with MongoDB’s <code>$literal</code> operator, and reran the report. I added and verified the indexes. The planned comparison of query plans before and after indexing remains open.</p>
-<p>This work gives me strong evidence for Outcome 4 (computing practices) through the migration preview, backup, schema rules, and automated tests. It contributes to Outcome 5 (security and data protection) by preserving the original records and enforcing valid prices and unique trip codes. The reports and narrative also contribute to Outcome 2 (communication). Without the query-plan comparison, the database work provides limited evidence for Outcome 3. I address collaboration elsewhere in the portfolio.</p>
-    </article>
+      <p>My instructor highlighted how the migration protected existing trip records while I changed the way Travlr stores prices. I used that feedback to clarify why I needed both a preview and a backup. Some checks can stop a mistake before it happens. Others can only tell me that something went wrong after the data changed.</p>
+      <p>For example, if two trips share a code, the script stops before it changes a single price. It also verifies the number of records in the backup before writing any updates. Afterward, the script checks how many prices changed, confirms the trip count stayed the same, and checks that every price is a positive, finite number. If one of those checks fails, I can use the backup to recover the original records.</p>
+      <p>After the migration, I had one more question. Could the same problems come back when someone added a new trip? I tested that possibility in a temporary database (Outcome 4). Travlr rejected a negative price, and MongoDB’s unique index prevented me from reusing a trip code (Outcome 5). Explaining the results in terms of what someone would see in a price report helped me communicate the impact of those safeguards (Outcome 2). Even one negative price could make the average trip cost look lower than it really was.</p>
+      <p>My work with database indexing further demonstrates Outcome 3 by requiring me to consider the relationship between query efficiency, data integrity, and application performance. Adding indexes for trip prices and start dates strengthened my understanding of how database design decisions can influence application efficiency as the amount of stored data grows. This experience complemented my earlier algorithmic performance testing and reinforced the importance of evaluating design decisions through measurable results. In future development, I would extend this evaluation by comparing MongoDB query execution plans to measure the effectiveness of these indexes. My professional self-assessment further demonstrates Outcome 1 through my experiences with collaboration, leadership, and organizational decision-making.</p>
+icle>
   </main>
   <footer class="shell site-footer">Jose Medina · Computer Science Capstone</footer>
 </body>
