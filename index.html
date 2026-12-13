@@ -117,6 +117,17 @@
       bookings in SQL, the most expensive trip would appear three times. The
       average per booking would be $1,079. Clarifying the manager’s goal tells
       me whether to count each listing or each booking.</p>
+      <p>Two courses that helped me understand how design decisions affect
+      software were CS 300 and CS 320. In CS 300, I developed a course
+      catalog in C++ that allowed users to search for individual courses
+      and display an organized list of available courses. Evaluating
+      vectors, hash tables, and binary search trees helped me understand
+      how the way information is stored can affect how efficiently it is
+      retrieved. In CS 320, I used a HashMap to organize contacts by their
+      unique identifiers and wrote JUnit tests to verify that the
+      application rejected duplicate contact IDs. These experiences taught
+      me to consider how an application will use its data and how I can
+      demonstrate that it behaves as expected.</p>
       <p>When I built Travlr Getaways in CS 465, I focused on whether a user could edit a
       trip. In CS 499, I asked who should have that permission. In my capstone
       code review, I walked through the travel website
@@ -144,13 +155,19 @@
       updating four development records. With numeric prices, MongoDB
       could calculate an average directly, and the schema and indexes
       could enforce rules such as unique trip codes.</p>
-      <p>For security, I separated signing in from having permission to
-      modify trips. The Express API checks the current user role before
-      processing a write, and public registration creates a standard
-      account. My development tests included checks that a standard
-      account was denied write access and that an administrator could
-      manage trips. That work taught me to enforce access rules where
-      requests are handled and verify them through the API.</p>
+      <p>Before taking CS 405, Secure Coding, I often measured the success of a
+      program by whether it performed its intended function. Throughout the
+      course, I began to recognize that an application could work exactly
+      as expected and still contain security weaknesses. Developing a
+      secure coding policy for Green Pace helped me understand the
+      importance of input validation, least privilege, and incorporating
+      security into the development process. I carried that perspective
+      into my capstone by questioning whether every authenticated user
+      should have permission to modify trip information. I implemented
+      administrator permissions within the Express API and tested both
+      authorized and unauthorized requests. This experience reinforced the
+      importance of considering what an application should prevent as
+      carefully as what it should allow.</p>
       <p id="professional-values">My experiences in leadership, technology, and computer science have shaped the professional values I intend to carry into my career. I value accountability, clear communication, continuous learning, and making decisions based on reliable information. Working with people from different backgrounds has also taught me the importance of listening before proposing a solution. These principles influence how I approach software development, particularly when considering the people who will depend on the applications I help build.</p>
       <p id="portfolio-growth">Developing this ePortfolio gave me an opportunity to revisit earlier coursework and evaluate how my approach to software development has changed. Reviewing my original code, documenting my decisions, and comparing measurable results helped me recognize strengths that I had developed throughout the program. It also challenged me to explain technical decisions in a way that someone unfamiliar with my project could understand. That experience has helped prepare me to communicate my work to future employers, team members, and stakeholders.</p>
       <p>I want to work on a team that improves software people already use. I enjoy
