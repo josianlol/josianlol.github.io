@@ -26,11 +26,11 @@
     <section class="cover" aria-labelledby="travlr-getaways">
       <div class="tag">Full-stack &nbsp; / &nbsp; CS 465 to CS 499</div>
       <h1 id="travlr-getaways">Travlr Getaways</h1>
-      <p>I built Travlr in June and July 2026. For my capstone, I restricted trip edits to administrators, made the trip list searchable, and migrated prices from text to numbers.</p>
+      <p>I developed Travlr in CS 465. The June 19, 2026 version is the starting point for this comparison. For my capstone, I restricted trip edits to administrators, made the trip list searchable, and migrated prices from text to numbers.</p>
       <div class="actions"><a class="action primary" href="demo.html">Try Travlr <span aria-hidden="true">→</span></a><a class="action" href="code-review.html">Watch code review</a></div>
     </section>
     <div class="jump" role="navigation" aria-label="Travlr sections">
-      <a href="#comparison">Compare versions</a><a href="#performance">Performance</a><a href="#architecture">Architecture</a><a href="#final-verification">Verification</a><a href="#narratives">Narratives</a>
+      <a href="#comparison">Compare versions</a><a href="#performance">Performance</a><a href="#architecture">Architecture</a><a href="#final-verification">Verification</a><a href="#narratives">Narratives</a><a href="#outcomes">Outcomes</a>
     </div>
     <section class="chapter" id="comparison" aria-labelledby="compare-title" data-switch>
       <div class="chapter-head"><h2 id="compare-title">What changed</h2>
@@ -46,7 +46,12 @@
 <tr data-item="data"><th scope="row">Reports</th><td>The original trip list showed individual prices.</td><td>MongoDB calculates averages and groups trips by resort and price range.</td></tr>
 <tr data-item="test"><th scope="row">Testing</th><td>The baseline lacked targeted tests for these changes.</td><td>Automated checks cover algorithms, API responses, permissions, and data integrity.</td></tr>
 </tbody></table>
-      <div class="source"><p>The baseline comes from the Original folder in my CS 499 submission.</p><div class="actions"><a href="downloads/Travlr-Original.zip" download>Original ZIP ↓</a><a href="downloads/Travlr-Enhanced.zip" download>Enhanced ZIP ↓</a></div></div>
+      <div class="source"><p>View the <a href="https://github.com/josianlol/CS465/tree/7b509952ebae38e54bd4db4f93b04cc181ec05c5/website">CS 465 Module Seven source</a> from June 19, 2026.</p><div class="actions"><a href="downloads/Travlr-Original.zip" download>Original ZIP ↓</a><a href="downloads/Travlr-Enhanced.zip" download>Enhanced ZIP ↓</a></div></div>
+      <details id="baseline" open>
+        <summary>How the original ZIP compares with my CS 465 project</summary>
+        <p>The original ZIP contains the same 137 files as the Original folder of my CS 499 Milestone Four project. All 137 match files in the <a href="https://github.com/josianlol/CS465/tree/7b509952ebae38e54bd4db4f93b04cc181ec05c5/website">website folder of my CS 465 repository</a> at <a href="https://github.com/josianlol/CS465/commit/7b509952ebae38e54bd4db4f93b04cc181ec05c5">commit 7b50995</a>. Of those, 100 are identical and 37 differ only in line endings.</p>
+        <p>The repository’s website folder also contains 12 files outside the ZIP. These are four editor settings, seven files in a second Express starter project under <code>website/website/</code>, and one empty file. The ZIP preserves the application I used as the starting point for the three enhancements.</p>
+      </details>
     </section>
     <section class="chapter" id="performance" aria-labelledby="chart-title" data-switch>
       <div class="chapter-head"><h2 id="chart-title">Filter first or sort first?</h2>
@@ -89,6 +94,18 @@
     <section class="chapter" id="narratives" aria-labelledby="stories-title">
       <h2 id="stories-title">Enhancement narratives</h2>
       <div class="stories"><article id="software-design-and-engineering"><span class="tag">Software design and engineering</span><h3>Who should be able to change a trip?</h3><p>I moved database queries into a service and tested administrator permissions at the API.</p><a href="software-engineering.html">Read narrative <span aria-hidden="true">→</span></a></article><article id="algorithms-and-data-structures"><span class="tag">Algorithms and data structures</span><h3>Which trips need sorting?</h3><p>I compared two ways to search and sort the same array, then checked that both returned the same results.</p><a href="algorithms.html">Read narrative <span aria-hidden="true">→</span></a></article><article id="databases"><span class="tag">Databases</span><h3>How do I protect existing records?</h3><p>I converted prices to numbers, added safeguards, and fixed a reporting error involving dollar signs in price labels.</p><a href="database.html">Read narrative <span aria-hidden="true">→</span></a></article></div>
+    </section>
+    <section class="chapter" id="outcomes" aria-labelledby="outcomes-title">
+      <div class="chapter-head"><h2 id="outcomes-title">How I assessed the five outcomes</h2></div>
+      <p class="lead">Looking at the portfolio as a whole, I believe I fully met all five course outcomes. I found no unmet outcome when I looked at the evidence across the three enhancements, my code review, and my work with others.</p>
+      <div class="results">
+        <div class="test"><h3>1. Collaboration</h3><p>When I noticed gaps in our visitor records at Arise Español, my team and I explored ways to welcome visitors, and one team changed its approach. That experience taught me to check how people collect the data before acting on a report.</p><a href="index.html#visitor-data">Leadership example</a></div>
+        <div class="test"><h3>2. Communication</h3><p>In the recorded review, I explained why signing in should not give someone permission to edit a trip. The narratives and diagrams show reviewers where the checks happen and how I tested them.</p><a href="code-review.html#walkthrough">Code review</a></div>
+        <div class="test"><h3>3. Algorithm design</h3><p>I compared two ways to process the same trips. Both returned the same results. When 5% of the trips matched, filtering first reduced the number of trips I had to sort by 95%.</p><a href="#performance">Benchmark</a></div>
+        <div class="test"><h3>4. Computing practices</h3><p>I separated database operations from request handling, tested the API, and verified the backup count before migrating prices. Those steps gave me a way to verify changes across the application.</p><a href="#final-verification">Test results</a></div>
+        <div class="test"><h3>5. Security</h3><p>I tested the same trip operations with two account types. The API denied changes by a regular user and allowed an administrator to make them. The database also rejected duplicate trip codes.</p><a href="software-engineering.html#outcomes">Access controls</a></div>
+      </div>
+      <p>One question I still want to investigate is how much the new indexes affect MongoDB queries. My benchmark measured sorting in Angular. Comparing query plans would let me evaluate the database separately.</p>
       <div class="source"><a href="index.html#reflection">← Professional self-assessment</a><a href="#content">Back to top ↑</a></div>
     </section>
   </main>

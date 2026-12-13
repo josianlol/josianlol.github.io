@@ -31,7 +31,7 @@
       The three bundled samples reproduced a $999 average during final
       verification.</p>
       </blockquote>
-      <p>I started Travlr Getaways in CS 465 during June and July 2026, then chose to continue it for my CS 499 capstone. I wrote this narrative for the CS 499 database enhancement. It has a public
+      <p>I developed Travlr Getaways in CS 465 and chose it for my CS 499 capstone. My CS 465 repository records the Module Seven version on June 19, 2026. I wrote this narrative for the CS 499 database enhancement. It has a public
       travel website and an Angular admin page, with Express handling
       requests and MongoDB storing the trip information. I’ve kept using
       the same project for my CS 499 ePortfolio because I wanted to show
@@ -77,7 +77,10 @@
       <p>My instructor highlighted how the migration protected existing trip records while I changed the way Travlr stores prices. I used that feedback to clarify why I needed both a preview and a backup. Some checks can stop a mistake before it happens. Others can only tell me that something went wrong after the data changed.</p>
       <p>For example, if two trips share a code, the script stops before it changes a single price. It also verifies the number of records in the backup before writing any updates. Afterward, the script checks how many prices changed, confirms the trip count stayed the same, and checks that every price is a positive, finite number. If one of those checks fails, I can use the backup to recover the original records.</p>
       <p>After the migration, I had one more question. Could the same problems come back when someone added a new trip? I tested that possibility in a temporary database (Outcome 4). Travlr rejected a negative price, and MongoDB’s unique index prevented me from reusing a trip code (Outcome 5). Explaining the results in terms of what someone would see in a price report helped me communicate the impact of those safeguards (Outcome 2). Even one negative price could make the average trip cost look lower than it really was.</p>
-      <p>My work with database indexing further demonstrates Outcome 3 by requiring me to consider the relationship between query efficiency, data integrity, and application performance. Adding indexes for trip prices and start dates strengthened my understanding of how database design decisions can influence application efficiency as the amount of stored data grows. This experience complemented my earlier algorithmic performance testing and reinforced the importance of evaluating design decisions through measurable results. In future development, I would extend this evaluation by comparing MongoDB query execution plans to measure the effectiveness of these indexes. My professional self-assessment further demonstrates Outcome 1 through my experiences with collaboration, leadership, and organizational decision-making.</p>
+      <h2 id="outcomes">Course outcomes</h2>
+      <p>I consider Outcomes 4 (computing practices) and 5 (data protection) fully met. The preview let me check for duplicate codes before changing any prices. The backup gave me a way to recover, and the tests showed that the rules applied to new entries too. Explaining how one bad price could distort a report helped me meet Outcome 2 (communication). I met each of those goals.</p>
+      <p>The indexes raised a different question for me. I verified that they exist, but I would need to compare MongoDB query plans to measure their effect. My filter-first and sort-first experiments provide the evidence I used to assess Outcome 3. For Outcome 1, my self-assessment describes how my team responded when we found gaps in our visitor data.</p>
+      <p><a href="travlr.html#outcomes">My assessment of all five outcomes</a> · <a href="travlr.html#baseline">Original source and project history</a></p>
     </article>
   </main>
   <footer class="shell site-footer">Jose Medina · Computer Science Capstone</footer>
