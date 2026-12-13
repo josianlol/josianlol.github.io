@@ -1,0 +1,135 @@
+.project main {max-width:70rem; margin-top:clamp(1rem,3vw,2.5rem)}
+.project [hidden] {display:none}
+.project .sr-only {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+.project :is(p,td) {color:#c4ccca}
+.project .cover {
+  background:linear-gradient(90deg, #0d1719 0%, #0d1719f5 32%, #0d171957 72%, #0d171916),url(travlr-coast.png) center 54%/cover;
+  padding:clamp(1.35rem,5vw,4rem); border:1px solid #354140; border-radius:1.2rem
+}
+.project .tag {font-size:.74rem; font-weight:650; letter-spacing:.1em; text-transform:uppercase; color:var(--accent)}
+.project h1 {font-size:clamp(2.35rem,6.1vw,4.85rem); margin:.65rem 0}
+.project .cover p {font-size:1.04rem; max-width:50ch; color:#e1e6e4; text-wrap:pretty}
+.project .actions, .project .source, .project .jump, .project .chapter-head {display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1rem}
+.project .cover .actions {margin-top:1.55rem}
+.project .action {padding:.61rem 1rem; border-radius:.6rem}
+.project .action:not(.primary) {background:#111919b8; color:var(--ink); border-color:#808d89}
+.project .primary span {margin-left:.8rem}
+.project .jump {gap:.1rem clamp(.8rem,3vw,2.35rem); padding:.85rem 0; border-bottom:1px solid var(--line)}
+.project .jump a {color:var(--muted); text-decoration:none; font-size:.92rem; font-weight:550; padding:.4rem 0}
+.project .jump a:hover {color:var(--accent)}
+.chapter {padding:clamp(2rem,4vw,3.3rem) 0; border-bottom:1px solid var(--line)}
+.chapter:last-child {border:0}
+.chapter-head,.project .source {justify-content:space-between}
+.chapter-head {margin-bottom:1.25rem}
+.chapter h2 {font-size:clamp(1.65rem,3.1vw,2.35rem)}
+.chapter h3 {margin:0; font-size:1.05rem; line-height:1.32; letter-spacing:-.02em}
+.chapter .lead {max-width:78ch; margin:0 0 1.5rem}
+.choices {display:flex; flex-wrap:wrap; gap:.2rem; background:var(--surface); border:1px solid var(--line); padding:.25rem; border-radius:.75rem}
+.choices button {font:inherit; font-size:.855rem; font-weight:600; color:var(--muted); background:transparent; border:0; border-radius:.5rem; cursor:pointer; padding:.5rem .85rem}
+.choices button:hover {background:#313637; color:var(--ink)}
+.choices button[aria-pressed=true] {background:var(--accent); color:var(--accent-ink)}
+.project :is(button,summary):focus-visible {outline:2px solid var(--accent); outline-offset:3px}
+.project table {line-height:1.48; font-variant-numeric:tabular-nums}
+.project :is(th,td) {border:0; border-bottom:1px solid var(--line); padding:.88rem 1.1rem; background:none}
+.project thead th {background:var(--surface-raised); vertical-align:middle}
+.project thead th:first-child {border-radius:.65rem 0 0 0}
+.project thead th:last-child {border-radius:0 .65rem 0 0}
+.compare thead span {font-size:.75rem; font-weight:500; color:var(--muted); margin-left:.35rem}
+.compare tbody th {width:20%; font-weight:600}
+.compare tr td:nth-child(2) {width:35%; color:var(--muted)}
+.compare tr td:last-child {color:#e5e9df; background:#b4ce6b08}
+.compare thead th:last-child {color:var(--accent); background:#293127}
+.compare tbody tr:hover {background:#ffffff07}
+.project .source {margin-top:1.2rem; font-size:.91rem}
+.source p {margin:0}
+.project .source a,.stories a {font-weight:600; text-decoration:none}
+.project .source a:hover,.stories a:hover {text-decoration:underline}
+.project figure,.results,.stories article {margin:0; background:var(--surface); border:1px solid var(--line); border-radius:1rem}
+.project figure {padding:clamp(1rem,3.5vw,2.3rem)}
+.project figure+figure:not([hidden]) {margin-top:.5rem}
+.plot {display:grid; grid-template-columns:1fr 2fr; align-items:center; gap:2rem}
+.plot figcaption {font-size:1.03rem; font-weight:550}
+.plot figcaption strong {display:block; color:var(--accent); font-size:clamp(2.4rem,5vw,4.05rem); letter-spacing:-.06em; line-height:1.15}
+.plot figcaption span,.bars small {display:block; color:var(--muted); font-size:.84rem; margin-top:.5rem; font-weight:400}
+.bars small {text-align:right; margin-top:1rem}
+.barrow {display:grid; grid-template-columns:5rem 1fr 5.6rem; gap:.75rem; align-items:center; font-size:.93rem; font-variant-numeric:tabular-nums}
+.barrow+.barrow {margin-top:1rem}
+.barrow b {text-align:right}
+.track {background:#33393a; border-radius:.25rem; height:1.45rem}
+.track i {display:block; border-radius:inherit; height:100%; background:var(--accent)}
+.barrow+.barrow i {background:#81b1bf}
+.chapter details {font-size:.94rem; margin-top:1rem}
+.chapter summary {color:var(--accent); cursor:pointer; width:fit-content; font-weight:550; padding:.3rem 0}
+.chapter details p {max-width:82ch}
+.route figcaption {display:flex; align-items:center; gap:.6rem 1.2rem; flex-wrap:wrap; font-weight:600}
+.route figcaption span,.passed {color:var(--accent); font-size:.91rem; font-weight:650}
+.route ol {display:flex; list-style:none; padding:0; gap:1.9rem; margin:1.7rem 0}
+.route li {display:flex; align-items:center; flex-direction:column; flex:1; margin:0; border-radius:.65rem; border:1px solid #414949; background:#222727; padding:1rem .2rem; position:relative; text-align:center; font-size:.9rem}
+.route li+li:before {content:'→'; position:absolute; right:100%; width:1.9rem; top:50%; transform:translateY(-50%); color:var(--accent); font-size:1.2rem}
+.route svg {height:1.65rem; width:1.65rem; margin-bottom:.55rem; color:var(--accent)}
+.route li span {font-size:.82rem; color:var(--muted)}
+.route p {margin:0; max-width:83ch; font-size:.95rem}
+.test {display:grid; grid-template-columns:1.15fr 2.4fr auto; align-items:center; gap:1.4rem; padding:1.25rem 1.45rem}
+.test+.test {border-top:1px solid var(--line)}
+.test code {color:var(--muted); font-size:.79rem}
+.test strong {color:var(--accent); font-size:.9rem}
+.test p,.notes p,.stories p {font-size:.945rem; margin:0}
+.notes,.stories {display:grid; gap:1.2rem; margin-top:1.6rem; grid-template-columns:repeat(2,1fr)}
+.notes {gap:2.4rem}
+.notes h3 {margin-bottom:.45rem}
+.stories {grid-template-columns:repeat(3,1fr)}
+.stories article {padding:1.45rem; display:flex; flex-direction:column; gap:.95rem}
+.stories h3 {font-size:1.35rem; letter-spacing:-.035em}
+.stories a {margin-top:auto; font-size:.94rem}
+.stories .tag {font-size:.68rem; letter-spacing:.06em}
+@media(max-width:62rem) {
+ .route ol {display:grid; grid-template-columns:1fr; max-width:33rem; margin:1.3rem auto; gap:1.5rem}
+ .route li {flex-direction:row; gap:.7rem; padding:.7rem 1rem; text-align:left}
+ .route li+li:before {content:'↓'; left:1rem; top:-1.52rem; transform:none; line-height:1.5rem; text-align:center}
+ .route svg {margin:0; flex-shrink:0}
+ .route li span {margin-left:auto; text-align:right}
+ .stories {grid-template-columns:1fr}
+ .project .cover {background-image:linear-gradient(90deg,#0d1719f5,#0d17198f),url(travlr-coast.png)}
+}
+@media(max-width:48rem) {
+ .plot,.notes {grid-template-columns:1fr; gap:1.3rem}
+ .project .chapter-head {gap:1rem}
+ .choices button {font-size:.8rem; padding:.5rem .6rem}
+ .project .cover {background-image:linear-gradient(0deg,#0d1719 10%,#0d1719e8 55%,#0d171924),url(travlr-coast.png); padding-top:7rem}
+ .project .cover .actions {gap:.5rem}
+ .project .action {font-size:.83rem; padding:.55rem .6rem}
+ .test {grid-template-columns:1fr auto; gap:.7rem; padding:1rem}
+ .test p {grid-column:1/-1;grid-row:2}
+ .project :is(th,td) {padding:.65rem .35rem}
+ .compare thead {position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden}
+ .compare,.compare tbody,.compare tr,.compare tbody th,.compare tr td:nth-child(2),.compare tr td:last-child {display:block; width:100%; background:none; border:0}
+ .project .compare tbody th {background:var(--surface-raised); border-radius:.45rem; padding:.48rem .75rem}
+ .project .compare tr {padding-bottom:.8rem}
+ .project .compare tr td {display:grid; grid-template-columns:4.9rem 1fr; gap:.4rem; padding:.52rem .75rem .1rem; font-size:.92rem}
+ .compare td:before {content:'Original'; font-weight:600; color:var(--muted)}
+ .compare td:last-child:before {content:'Enhanced'; color:var(--accent)}
+ .barrow {grid-template-columns:1fr auto; gap:.2rem}
+ .track {grid-column:1/-1; grid-row:2; height:1.1rem}
+ .bars small {text-align:left}
+}
+@media print {
+ .choices,.jump {display:none}
+ .project [data-item][hidden] {display:block!important}
+ .project tr[data-item][hidden] {display:table-row!important}
+ .project figure,.project tr,.project article {break-inside:avoid}
+}
+@media(max-width:38rem) {
+ .project .choices {width:100%; gap:.1rem}
+ .project .choices button {flex:1 0 auto; padding:.55rem .35rem}
+ .project .jump {font-size:.82rem; gap:.16rem 1rem}
+ .project .jump a {font-size:inherit}
+ .project .cover .tag {font-size:.68rem; letter-spacing:.07em}
+ .project .cover {background-image:linear-gradient(0deg,#0d1719 10%,#0d1719cc 72%,#0d17190a),url(travlr-coast.png)}
+}
+@media(max-width:23rem) {
+ .project .choices button {font-size:.75rem; padding:.55rem .19rem}
+ .project .cover .action {font-size:.8rem; padding:.48rem}
+ .project .cover h1 {font-size:2rem}
+ .project .test {grid-template-columns:1fr}
+ .project .test strong {grid-row:3}
+}

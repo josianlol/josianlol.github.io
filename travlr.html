@@ -5,8 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Travlr Getaways · Jose Medina</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assets/travlr-project.css">
+  <script src="assets/travlr-project.js" defer></script>
 </head>
-<body class="">
+<body class="project">
   <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header">
     <div class="shell header-layout">
@@ -20,73 +22,75 @@
           </div>
   </header>
   <main class="shell" id="content">
-    <article class="reading">
+
+    <section class="cover" aria-labelledby="travlr-getaways">
+      <div class="tag">Full-stack &nbsp; / &nbsp; CS 465 to CS 499</div>
       <h1 id="travlr-getaways">Travlr Getaways</h1>
-      <p><a class="action primary" href="demo.html">Try the website</a></p>
-      <p>I started Travlr Getaways in CS 465 during June and July 2026, then chose to continue it for my CS 499 capstone. It includes a public
-      Express travel website, an Angular administration app, and a
-      MongoDB database. I chose it for my capstone because it gave me a
-      way to show how an existing full-stack application could improve
-      across three areas.</p>
-      <p><a href="index.html">Professional self-assessment</a> · <a
-      href="code-review.html">Code review</a></p>
-      <p><a href="downloads/Travlr-Original.zip">Pre-enhancement baseline ZIP</a>
-      · <a href="downloads/Travlr-Enhanced.zip">Enhanced source
-      ZIP</a></p>
-      <p>The baseline download comes from the Original folder of my CS 499 source submission and shows the starting point for the enhancements.</p>
-      <h2 id="software-design-and-engineering">Software Design and
-      Engineering</h2>
-      <p><a href="software-engineering.html">Read the milestone
-      narrative</a></p>
-      <p>The original API required users to sign in before modifying
-      trips. I added role-based authorization so write operations
-      require an administrator, while anonymous visitors can still
-      browse trips. I also moved database operations into a trip service
-      and added request validation. In my development run, 15 API and
-      role-based access checks passed. This enhancement taught me to
-      keep permission checks at the server and to separate request
-      handling from database operations.</p>
-      <h2 id="algorithms-and-data-structures">Algorithms and Data
-      Structures</h2>
-      <p><a href="algorithms.html">Read the milestone narrative</a></p>
-      <p>I added name and resort search, price filters, and sorting in
-      the Angular trip list. I compared filtering before sorting with
-      sorting the entire list first. With n total trips and k matches,
-      filtering first takes O(n + k log k) because only matching trips
-      need to be sorted. My local benchmark at 20,000 generated trips
-      averaged 3.107 ms for filter-first and 25.812 ms for sort-first.
-      Both approaches produced equivalent results in the comparison. I
-      selected filter-first for the interface.</p>
-      <h2 id="databases">Databases</h2>
-      <p><a href="database.html">Read the milestone narrative</a></p>
-      <p>I changed trip prices from strings to numbers, added
-      validation, and created indexes for trip code, price, and start
-      date. The trip code index is unique. I previewed the migration and
-      backed up the development data before applying it. The reports
-      summarize prices and group trips by resort and price range. I
-      fixed a grouping issue by using MongoDB’s <code>$literal</code>
-      operator for labels beginning with a dollar sign.</p>
-      <p>The four records in my development database averaged $974. The
-      three sample records included with the source average $999 after
-      migration. My development run recorded eight passing database test
-      results, including checks for duplicate codes, invalid prices, and
-      the indexes. I learned that updating a schema does not transform
-      existing data and that database rules help protect data regardless
-      of which client submits it.</p>
-      <h2 id="final-verification">Final verification</h2>
-      <p>The Angular production build passed in a clean extraction with an isolated MongoDB instance.
-      The automated suites passed 7 algorithm, 7 API, 8 database, and 8
-      role-based access checks. The role-based test fixture was updated
-      to expect the uppercase codes stored by the database. The bundled
-      three-trip sample reproduced the $999 average after migration.</p>
-      <p>The code review was recorded before implementation. The final
-      trip controls support name and resort search, price filtering, and
-      sorting by name or price. The database enhancement adds integrity
-      rules, indexes, and aggregate reports. Date search, server-side
-      trip filtering, index query-plan comparisons, password-hashing
-      changes, and shutdown changes remain outside the completed
-      enhancements.</p>
-    </article>
+      <p>I built Travlr in June and July 2026. For my capstone, I restricted trip edits to administrators, made the trip list searchable, and migrated prices from text to numbers.</p>
+      <div class="actions"><a class="action primary" href="demo.html">Try Travlr <span aria-hidden="true">→</span></a><a class="action" href="code-review.html">Watch code review</a></div>
+    </section>
+    <div class="jump" role="navigation" aria-label="Travlr sections">
+      <a href="#comparison">Compare versions</a><a href="#performance">Performance</a><a href="#architecture">Architecture</a><a href="#final-verification">Verification</a><a href="#narratives">Narratives</a>
+    </div>
+    <section class="chapter" id="comparison" aria-labelledby="compare-title" data-switch>
+      <div class="chapter-head"><h2 id="compare-title">What changed</h2>
+      <div class="choices" role="group" aria-label="Compare by area" hidden><button type="button" data-choice="all" aria-pressed="true">All</button><button type="button" data-choice="design" aria-pressed="false">Design</button><button type="button" data-choice="alg" aria-pressed="false">Search</button><button type="button" data-choice="data" aria-pressed="false">Data</button><button type="button" data-choice="test" aria-pressed="false">Tests</button></div></div>
+      <table class="compare"><caption class="sr-only">Travlr Getaways before and after the capstone</caption>
+      <thead><tr><th scope="col">Feature</th><th scope="col">Original <span>CS 465</span></th><th scope="col">Enhanced <span>CS 499</span></th></tr></thead>
+      <tbody><tr data-item="design"><th scope="row">Authorization</th><td>Any signed-in user could change trips.</td><td>The server checks for an administrator role before every change.</td></tr>
+<tr data-item="design"><th scope="row">Architecture</th><td>The API controller queried MongoDB directly.</td><td>A shared trip service handles database operations for the API and travel pages.</td></tr>
+<tr data-item="alg"><th scope="row">Search</th><td>The admin page displayed every trip.</td><td>Search by name or resort and narrow results by price.</td></tr>
+<tr data-item="alg"><th scope="row">Sorting</th><td>The list followed the order returned by the API.</td><td>Sort matching trips by name or price while preserving the original array.</td></tr>
+<tr data-item="data"><th scope="row">Prices</th><td>Prices were stored as text.</td><td>Numeric prices support calculations and range queries.</td></tr>
+<tr data-item="data"><th scope="row">Trip codes</th><td>An index allowed duplicate codes.</td><td>A unique index prevents two trips from sharing a code.</td></tr>
+<tr data-item="data"><th scope="row">Reports</th><td>The original trip list showed individual prices.</td><td>MongoDB calculates averages and groups trips by resort and price range.</td></tr>
+<tr data-item="test"><th scope="row">Testing</th><td>The baseline lacked targeted tests for these changes.</td><td>Automated checks cover algorithms, API responses, permissions, and data integrity.</td></tr>
+</tbody></table>
+      <div class="source"><p>The baseline comes from the Original folder in my CS 499 submission.</p><div class="actions"><a href="downloads/Travlr-Original.zip" download>Original ZIP ↓</a><a href="downloads/Travlr-Enhanced.zip" download>Enhanced ZIP ↓</a></div></div>
+    </section>
+    <section class="chapter" id="performance" aria-labelledby="chart-title" data-switch>
+      <div class="chapter-head"><h2 id="chart-title">Filter first or sort first?</h2>
+      <div class="choices" role="group" aria-label="Generated trips in the benchmark" hidden><button type="button" data-choice="1000" aria-pressed="false">1,000 trips</button><button type="button" data-choice="5000" aria-pressed="false">5,000 trips</button><button type="button" data-choice="20000" aria-pressed="true">20,000 trips</button></div></div>
+      <p class="lead">Only one in twenty trips matched the resort search. Filtering first let me sort just the matches. Both approaches returned the same trip codes in the same order.</p>
+      <div aria-live="polite" aria-atomic="true"><figure data-item="1000" class="plot" aria-label="Mean execution time for 1,000 trips">
+    <figcaption><strong>78.33%</strong> less time with filter first<span>1,000 trips · 50 matches</span></figcaption>
+    <div class="bars"><div class="barrow"><span>Filter first</span><span class="track"><i style="width:21.6667%"></i></span><b>0.143 ms</b></div><div class="barrow"><span>Sort first</span><span class="track"><i style="width:100.0000%"></i></span><b>0.660 ms</b></div><small>Mean time in milliseconds · Shorter is faster</small></div>
+  </figure><figure data-item="5000" class="plot" aria-label="Mean execution time for 5,000 trips">
+    <figcaption><strong>83.38%</strong> less time with filter first<span>5,000 trips · 250 matches</span></figcaption>
+    <div class="bars"><div class="barrow"><span>Filter first</span><span class="track"><i style="width:16.6181%"></i></span><b>0.741 ms</b></div><div class="barrow"><span>Sort first</span><span class="track"><i style="width:100.0000%"></i></span><b>4.459 ms</b></div><small>Mean time in milliseconds · Shorter is faster</small></div>
+  </figure><figure data-item="20000" class="plot" aria-label="Mean execution time for 20,000 trips">
+    <figcaption><strong>87.96%</strong> less time with filter first<span>20,000 trips · 1,000 matches</span></figcaption>
+    <div class="bars"><div class="barrow"><span>Filter first</span><span class="track"><i style="width:12.0370%"></i></span><b>3.107 ms</b></div><div class="barrow"><span>Sort first</span><span class="track"><i style="width:100.0000%"></i></span><b>25.812 ms</b></div><small>Mean time in milliseconds · Shorter is faster</small></div>
+  </figure></div>
+      <details><summary>Benchmark method and all results</summary>
+      <p>I warmed up both TypeScript functions, then timed five runs per dataset on my computer. Each run searched for “Target” and sorted prices from low to high. These are local execution times for generated data, excluding the API and database. The bars start at zero and rescale for each dataset.</p>
+      <table><thead><tr><th scope="col">Trips</th><th scope="col">Filter first</th><th scope="col">Sort first</th></tr></thead><tbody><tr><th scope="row">1,000</th><td>0.143 ms</td><td>0.660 ms</td></tr><tr><th scope="row">5,000</th><td>0.741 ms</td><td>4.459 ms</td></tr><tr><th scope="row">20,000</th><td>3.107 ms</td><td>25.812 ms</td></tr></tbody></table>
+      <p>For <i>n</i> trips and <i>k</i> matches, filtering first takes O(n + k log k) with a comparison sort. As more trips match, the benefit of sorting a smaller list shrinks.</p>
+      </details>
+    </section>
+    <section class="chapter" id="architecture" aria-labelledby="flow-title" data-switch>
+      <div class="chapter-head"><h2 id="flow-title">How a request travels</h2>
+      <div class="choices" role="group" aria-label="Application request path" hidden><button type="button" data-choice="web" aria-pressed="true">Travel page</button><button type="button" data-choice="read" aria-pressed="false">API read</button><button type="button" data-choice="write" aria-pressed="false">Admin update</button></div></div>
+      <p class="lead">The public travel pages and Angular app share a trip service. These paths show how the full application works. The GitHub Pages demo uses sample data.</p>
+      <div aria-live="polite" aria-atomic="true"><figure data-item="web" class="route"><figcaption><code>GET /travel</code><span>Public</span></figcaption><ol aria-label="Travel page request path"><li><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M5 6.5h.2m2.8 0h.2"/></svg><strong>Visitor</strong><span>Public site</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg><strong>Express</strong><span>Travel route</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h5m4 0h7M4 18h9m4 0h3M4 12h1m4 0h11"/><circle cx="11" cy="6" r="2"/><circle cx="7" cy="12" r="2"/><circle cx="15" cy="18" r="2"/></svg><strong>Controller</strong><span>Travel pages</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 7 12 2l10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg><strong>Trip service</strong><span>getAllTrips</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/></svg><strong>MongoDB</strong><span>Find trips</span></li></ol><p>The Express travel controller reads from the trip service and renders the list as HTML. A trip detail page uses <code>/travel/:tripCode</code>.</p></figure><figure data-item="read" class="route"><figcaption><code>GET /api/trips</code><span>Public</span></figcaption><ol aria-label="API read request path"><li><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M5 6.5h.2m2.8 0h.2"/></svg><strong>Angular</strong><span>Trip list</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg><strong>Express</strong><span>API route</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h5m4 0h7M4 18h9m4 0h3M4 12h1m4 0h11"/><circle cx="11" cy="6" r="2"/><circle cx="7" cy="12" r="2"/><circle cx="15" cy="18" r="2"/></svg><strong>Controller</strong><span>List trips</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 7 12 2l10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg><strong>Trip service</strong><span>getAllTrips</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/></svg><strong>MongoDB</strong><span>Find trips</span></li></ol><p>Angular requests the trip list as JSON. Search, price filtering, and sorting run in the browser after the response arrives.</p></figure><figure data-item="write" class="route"><figcaption><code>PUT /api/trips/:tripCode</code><span>Admin only</span></figcaption><ol aria-label="Admin update request path"><li><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M5 6.5h.2m2.8 0h.2"/></svg><strong>Angular</strong><span>Edit form</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg><strong>Express</strong><span>API route</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg><strong>Access check</strong><span>Token + role</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h5m4 0h7M4 18h9m4 0h3M4 12h1m4 0h11"/><circle cx="11" cy="6" r="2"/><circle cx="7" cy="12" r="2"/><circle cx="15" cy="18" r="2"/></svg><strong>Controller</strong><span>Validate trip</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 7 12 2l10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg><strong>Trip service</strong><span>updateTrip</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/></svg><strong>MongoDB</strong><span>Update trip</span></li></ol><p>Express verifies the token and looks up the current role in MongoDB. A standard account receives a 403 response. For an administrator, the controller validates the input and the service updates the trip. Creating and deleting trips use the same permission checks.</p></figure></div>
+    </section>
+    <section class="chapter" id="final-verification" aria-labelledby="verify-title">
+      <div class="chapter-head"><h2 id="verify-title">Technical verification</h2><span class="passed">28 of 28 checks passed</span></div>
+      <p class="lead">These four groups count individual checks once. The test runner also reports parent suites for administrator access and database integrity.</p>
+      <div class="results"><div class="test"><div><h3>Algorithms</h3><code>trip-algorithms.spec.ts</code></div><p>Name and resort search, maximum price, sort order, preservation of the source array, and equivalent results.</p><strong>7 / 7 passed</strong></div><div class="test"><div><h3>API responses</h3><code>api.tests.js</code></div><p>Trip lookups, missing records, and requests with absent or invalid credentials.</p><strong>7 / 7 passed</strong></div><div class="test"><div><h3>Administrator access</h3><code>rbac.tests.js</code></div><p>Standard users receive 403 responses. Administrators can create, edit, and delete a test trip.</p><strong>7 / 7 passed</strong></div><div class="test"><div><h3>Database integrity</h3><code>database.tests.js</code></div><p>Numeric prices, invalid entries, code normalization, uniqueness, and the price and date indexes.</p><strong>7 / 7 passed</strong></div></div>
+      <div class="notes">
+        <div><h3>Migration verification</h3><p>I previewed the conversion, checked for duplicate codes, and verified the backup count. After the update I checked the number of records and validated the numeric prices. The three bundled trips averaged <b>$999</b> after migration. My four development trips averaged <b>$974</b>.</p></div>
+        <div><h3>Production build</h3><p>The Angular production build passed in a clean copy of the enhanced project. The API and database tests ran against a local MongoDB instance. I also confirmed the price and start date indexes exist. Measuring their effect on queries would require a separate comparison.</p></div>
+      </div>
+      <details><summary>What changed from the original plan?</summary>
+        <p>I implemented name and resort search, price filtering, and sorting by name or price in Angular. Date search, database-side filtering, query-plan comparisons, changes to password hashing, and connection shutdown improvements remain future work.</p>
+      </details>
+    </section>
+    <section class="chapter" id="narratives" aria-labelledby="stories-title">
+      <h2 id="stories-title">Enhancement narratives</h2>
+      <div class="stories"><article id="software-design-and-engineering"><span class="tag">Software design and engineering</span><h3>Who should be able to change a trip?</h3><p>I moved database queries into a service and tested administrator permissions at the API.</p><a href="software-engineering.html">Read narrative <span aria-hidden="true">→</span></a></article><article id="algorithms-and-data-structures"><span class="tag">Algorithms and data structures</span><h3>Which trips need sorting?</h3><p>I compared two ways to search and sort the same array, then checked that both returned the same results.</p><a href="algorithms.html">Read narrative <span aria-hidden="true">→</span></a></article><article id="databases"><span class="tag">Databases</span><h3>How do I protect existing records?</h3><p>I converted prices to numbers, added safeguards, and fixed a reporting error involving dollar signs in price labels.</p><a href="database.html">Read narrative <span aria-hidden="true">→</span></a></article></div>
+      <div class="source"><a href="index.html#reflection">← Professional self-assessment</a><a href="#content">Back to top ↑</a></div>
+    </section>
   </main>
   <footer class="shell site-footer">Jose Medina · Computer Science Capstone</footer>
 </body>
